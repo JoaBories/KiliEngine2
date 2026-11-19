@@ -31,14 +31,13 @@ namespace Kili
 		static void init(const bool mouseTracking)
 		{
 			setMouseTracking(mouseTracking);
-			capturingMouse = mouseTracking;
 		}
 	
 		static void onEvent(const IEvent &e);
 		static void beginFrame();
-
-		/* Not implemented for the moment */
-		static void setMouseTracking(bool pIsTracking) {} //todo
+		
+		static void toggleMouseTracking() { setMouseTracking(!capturingMouse); }
+		static void setMouseTracking(bool isTracking);
 	
 		constexpr static bool isKeyDown(const SDL_Scancode pKey) { return mKeyDown[pKey]; }
 		constexpr static bool isKeyPressed(const SDL_Scancode pKey) { return mKeyPressed[pKey]; }

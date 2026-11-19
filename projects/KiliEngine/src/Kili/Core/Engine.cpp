@@ -104,7 +104,17 @@ namespace Kili
     {
         // Catch window close event
         DispatchEvent<WindowCloseEvent>(event, [this](const WindowCloseEvent& e) { mIsRunning = false; });
-        DispatchEvent<KeyboardEvent>(event, [this](const KeyboardEvent& e) { if (e.getScancode() == SDLK_ESCAPE) mIsRunning = false; } );
+        DispatchEvent<KeyboardEvent>(event, [this](const KeyboardEvent& e)
+        {
+            if (e.isDown() && !e.isRepeat())
+            {
+                switch (e.getScancode())
+                {
+                    case SDL_SCANCODE_ESCAPE: mIsRunning = false; break;
+                    case SDL_SCANCODE_F5: InputManager::toggleMouseTracking(); break;
+                }
+            }
+        } );
         
         DispatchEvent<WindowRestoredEvent>(event, [this](const WindowRestoredEvent& e) { mMinimized = false; } );
         DispatchEvent<WindowMinimizedEvent>(event, [this](const WindowMinimizedEvent& e) { mMinimized = true; });
@@ -181,6 +191,8 @@ namespace Kili
         
         // initialize asset manager
         AssetManager::init();
+        
+        InputManager::init(config.isCapturingMouse());
         
         // Init and config time clock
         TimeClock::init(config.getMaxFps(), config.getMaxDeltaTime());

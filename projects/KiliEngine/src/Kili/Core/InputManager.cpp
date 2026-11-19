@@ -2,6 +2,7 @@
 #include "InputManager.h"
 
 #include "Events/InputEvent.h"
+#include "Kili/Window.h"
 
 namespace Kili
 {
@@ -53,5 +54,15 @@ namespace Kili
 		
 		mKeyDown = {false};
 		mMouseDown = {false};
+	}
+	
+	void InputManager::setMouseTracking(bool isTracking)
+	{
+		capturingMouse = isTracking;
+		SDL_Window* window = Window::getInstance()->getWindow();
+		SDL_SetWindowRelativeMouseMode(window, capturingMouse);
+		
+		//const SDL_Rect rect = { 0, 0, 0, 0 };
+		//SDL_SetWindowMouseRect(window, &rect); //todo investigate this
 	}
 }

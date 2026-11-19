@@ -29,11 +29,14 @@ namespace Kili
         [[nodiscard]] bool isEventLogging() const { return mConfig.getBool("EventSystem", "logging", false); }
         [[nodiscard]] int getEventLogFilter() const;
         
+        [[nodiscard]] bool isCapturingMouse() const { return mConfig.getBool("Input", "capturing_mouse", false); }
+        
         [[nodiscard]] int getConsoleLevelMask() const;
         
         [[nodiscard]] unsigned int getMaxFps() const { return mConfig.getInt("Time", "fps_max", 60); }
         [[nodiscard]] float getMaxDeltaTime() const { return mConfig.getFloat("Time", "max_delta_time", 1.0f); }
         [[nodiscard]] bool isFpsLogging() const { return mConfig.getBool("Time", "logging", false); }
         [[nodiscard]] float getFpsLogInterval() const { return mConfig.getFloat("Time", "log_interval", 1.0f); }
+        
     };
 }

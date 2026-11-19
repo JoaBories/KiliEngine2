@@ -24,6 +24,7 @@ namespace Kili
         
         [[nodiscard]] SDL_Scancode getScancode() const { return mKey; }
         [[nodiscard]] bool isDown() const { return mIsDown; }
+        [[nodiscard]] bool isRepeat() const { return mIsRepeat; }
     };
     
     class MouseButtonEvent : public IEvent

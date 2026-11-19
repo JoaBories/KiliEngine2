@@ -7,6 +7,7 @@
 #include <string>
 
 #include "Core/Events/Event.h"
+#include "Core/Logger/Log.h"
 
 namespace Kili
 {
@@ -41,10 +42,12 @@ namespace Kili
         char mMsaa;
         bool mVsync;
         
+        static Window* mInstance;
+        
     public:
         Window(std::string title, WindowParameters params);
         ~Window();
-
+        
         bool init();
         void update();
         void close();
@@ -63,5 +66,11 @@ namespace Kili
         [[nodiscard]] unsigned int getHeight() const { return mHeight; }
         
         [[nodiscard]] char getFlags() const { return mFlags; }
+        
+        static Window* getInstance()
+        {
+            if (!mInstance) LOG_ERROR("Window not initialized yet"); 
+            return mInstance;
+        }
     };
 }
