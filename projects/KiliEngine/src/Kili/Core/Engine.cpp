@@ -124,9 +124,6 @@ namespace Kili
         InputManager::onEvent(event);
         mWindow->onEvent(event);
         
-        //Future possible usages of events :
-        //mInputManager->onEvent(event);
-        
         if (mLoggingEvents)
         {
             if (event.hasCategories(mEventLogFilter)) return;

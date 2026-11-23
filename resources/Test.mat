@@ -1,5 +1,0 @@
-# Material for testing
-# .mat parser version 1.0
-
-shader = resources/Test.shader
-texture = resources/kili.png

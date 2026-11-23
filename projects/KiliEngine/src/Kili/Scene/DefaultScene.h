@@ -29,7 +29,9 @@ namespace Kili
         
         void load() override
         {
-            mShaderProgram = AssetManager::getShader("resources/Test.shader");
+            mShaderProgram = AssetManager::getDefaultShader();
+            mTexture = AssetManager::getTexture("resources/kili.png");
+            mMesh = AssetManager::getMesh("resources/cube.obj");
             
             mTransform.reserve(10*10*10);
             for (int x = 1; x < 11; ++x) {
@@ -43,9 +45,6 @@ namespace Kili
             mCamera.reset(new Camera(Transform(), 90.0f));
             CameraManager::addCamera(mCamera);
             CameraManager::setActiveCamera(mCamera);
-            
-            mTexture = AssetManager::getTexture("resources/kili.png");
-            mMesh = AssetManager::getMesh("resources/cube.obj");
         }
         
         void onUpdate() override

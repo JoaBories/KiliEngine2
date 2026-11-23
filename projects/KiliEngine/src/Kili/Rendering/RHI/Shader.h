@@ -35,7 +35,7 @@ namespace Kili
         
         // Useful for asset manager later
         static bool isSupportedExtension(const std::string& extension) {
-            return extension == ".vert" || extension == ".tesc" || extension == ".tese" || extension == ".geom" || extension == ".frag"; }
+            return extension == ".vert" || extension == ".tesc" || extension == ".tese" || extension == ".geom" || extension == ".frag" || extension == ".comp"; }
     
         static ShaderType getShaderTypeFromExtension(const std::string& extension)
         {
@@ -44,6 +44,7 @@ namespace Kili
             if (extension == ".tese") return ShaderType::TessEval;
             if (extension == ".geom") return ShaderType::Geometry;
             if (extension == ".frag") return ShaderType::Fragment;
+            if (extension == ".comp") return ShaderType::Compute;
             return ShaderType::Vertex;
         }
         

@@ -62,7 +62,8 @@ namespace Kili
         TessControl,
         TessEval,
         Geometry,
-        Fragment
+        Fragment,
+        Compute
     };
     
     inline std::string toString(const ShaderType e)
@@ -74,6 +75,7 @@ namespace Kili
             case ShaderType::TessEval: return "TessEval";
             case ShaderType::Geometry: return "Geometry";
             case ShaderType::Fragment: return "Fragment";
+            case ShaderType::Compute: return "Compute";
         }
         
         return "unknow";
