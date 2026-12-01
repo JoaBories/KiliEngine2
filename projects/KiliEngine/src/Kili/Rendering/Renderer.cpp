@@ -4,43 +4,14 @@
 #include <array>
 
 #include "Kili/Utils.h"
+#include "Kili/AssetManager/AssetManager.h"
 #include "Kili/Core/TimeClock.h"
 #include "Kili/Core/Events/WindowEvent.h"
 
 namespace
 {
     std::vector<std::string> gColliderShaderPaths = {"resources/Engine/EngineCollider.vert", "resources/Engine/EngineCollider.frag"};
-    std::array gDebugBoxVertices = {
-        -0.5f, -0.5f,  0.5f,
-         0.5f, -0.5f,  0.5f,
-         0.5f,  0.5f,  0.5f,
-        -0.5f,  0.5f,  0.5f,
-            
-         0.5f, -0.5f, -0.5f,
-        -0.5f, -0.5f, -0.5f,
-        -0.5f,  0.5f, -0.5f,
-         0.5f,  0.5f, -0.5f,
-            
-        -0.5f, -0.5f, -0.5f,
-        -0.5f, -0.5f,  0.5f,
-        -0.5f,  0.5f,  0.5f,
-        -0.5f,  0.5f, -0.5f,
-            
-         0.5f, -0.5f,  0.5f,
-         0.5f, -0.5f, -0.5f,
-         0.5f,  0.5f, -0.5f,
-         0.5f,  0.5f,  0.5f,
-            
-        -0.5f,  0.5f,  0.5f,
-         0.5f,  0.5f,  0.5f,
-         0.5f,  0.5f, -0.5f,
-        -0.5f,  0.5f, -0.5f,
-            
-        -0.5f, -0.5f, -0.5f,
-         0.5f, -0.5f, -0.5f,
-         0.5f, -0.5f,  0.5f,
-        -0.5f, -0.5f,  0.5f,
-    };
+    std::string gBoxColliderMeshPath = {"resources/Engine/EngineCube.obj"};
 }
 
 namespace Kili
@@ -63,9 +34,31 @@ namespace Kili
         RenderCommand::resizeRenderBuffer(width, height);
     }
     
+    void Renderer::loadRendererResources()
+    {
+        
+#ifdef KL_DEBUG
+        mColliderShader = Shader::create(gColliderShaderPaths);
+        mDebugBoxMesh = AssetManager::getMesh(gBoxColliderMeshPath);
+#endif
+    }
+    
+    void Renderer::unloadRendererResources()
+    {
+        
+#ifdef KL_DEBUG
+        mColliderShader.release();
+        mDebugBoxMesh.reset();
+#endif
+    }
+
     void Renderer::beginScene(const std::shared_ptr<Camera>& camera)
     {
         RenderCommand::clear(glm::vec4(0.45f, 0.45f, 1.0f, 1.0f));
+        
+        RenderCommand::setPolygonMode(PolygonMode::Face, FaceSelect::FrontAndBack);
+        RenderCommand::setCulling(true, FaceSelect::Back);
+        RenderCommand::setLineParam(1.0f, false);
         
         if (!camera)
         {
@@ -101,23 +94,19 @@ namespace Kili
 #ifdef KL_DEBUG
     
     std::unique_ptr<Shader> Renderer::mColliderShader = nullptr;
+    std::shared_ptr<Mesh> Renderer::mDebugBoxMesh = nullptr;
     
     std::array<Renderer::DebugBox, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxes{};
     uint32_t Renderer::mCurrentDebugBoxSlot = 0;
 
     void Renderer::flushDebugBoxes()
     {
-        if (!mColliderShader) mColliderShader = Shader::create(gColliderShaderPaths);
-        if (!mDebugBoxVAO)
-        {
-            mDebugBoxVAO = VertexArray::create();
-            std::shared_ptr<VertexBuffer> vertexBuffer = VertexBuffer::create(gDebugBoxVertices.data(), sizeof(gDebugBoxVertices));
-            vertexBuffer->setLayout({})
-        }
         if (mCurrentDebugBoxSlot == 0) return;
         
         RenderCommand::setCulling(false);
         RenderCommand::setPolygonMode(PolygonMode::Line, FaceSelect::FrontAndBack);
+        
+        RenderCommand::setLineParam(3.0f, true);
         
         mColliderShader->use();
         mColliderShader->setMat4("uViewProjMatrix", mViewProjMatrix);
@@ -126,10 +115,8 @@ namespace Kili
         {
             mColliderShader->setMat4("uTransform", mDebugBoxes[i].matrix);
             mColliderShader->setVec4("uColor", mDebugBoxes[i].color);
-            RenderCommand::drawIndexed()
+            RenderCommand::draw(mDebugBoxMesh->getVertexArray());
         }
-        
-        RenderCommand::setPolygonMode(PolygonMode::Face, FaceSelect::FrontAndBack);
         
         mCurrentDebugBoxSlot = 0;
     }

@@ -1,4 +1,5 @@
 #pragma once
+#include "Mesh.h"
 #include "Kili/CameraManager.h"
 #include "Kili/Core/Events/Event.h"
 
@@ -28,6 +29,9 @@ namespace Kili
         static void resizeRenderer(uint32_t width, uint32_t height);
         static glm::vec2 getScreenSize() { return mScreenSize; }
         
+        static void loadRendererResources();
+        static void unloadRendererResources();
+        
         static void beginScene(const std::shared_ptr<Camera>& camera);
         static void endScene();
         
@@ -43,7 +47,7 @@ namespace Kili
         };
         
         static std::unique_ptr<Shader> mColliderShader;
-        static std::unique_ptr<VertexArray> mDebugBoxVAO;
+        static std::shared_ptr<Mesh> mDebugBoxMesh;
         
         static std::array<DebugBox, MAX_DEBUG_PRIMITIVES> mDebugBoxes;
         static uint32_t mCurrentDebugBoxSlot;

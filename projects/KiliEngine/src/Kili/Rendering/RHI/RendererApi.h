@@ -55,6 +55,8 @@ namespace Kili
         
         // Parameters
         inline virtual void setPolygonMode(PolygonMode polygonMode, FaceSelect face) = 0;
+        inline virtual void setLineParam(float width, bool smooth) = 0;
+        inline virtual void setPointParam(float size, bool smooth) = 0;
         inline virtual void setCulling(bool enabled, FaceSelect face) = 0;
         
         // Utils

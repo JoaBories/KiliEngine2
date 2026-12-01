@@ -21,6 +21,8 @@ namespace Kili
         
         // Parameters
         inline static void setPolygonMode(const PolygonMode polygonMode, const FaceSelect face = FaceSelect::FrontAndBack) { mApi->setPolygonMode(polygonMode, face); }
+        inline static void setLineParam(const float width, const bool smooth) { mApi->setLineParam(width, smooth); }
+        inline static void setPointParam(const float size, const bool smooth) { mApi->setPointParam(size, smooth); }
         inline static void setCulling(const bool enabled, const FaceSelect face = FaceSelect::Back) { mApi->setCulling(enabled, face); }
         
         // Utils

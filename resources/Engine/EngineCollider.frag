@@ -2,9 +2,9 @@
 
 out vec4 outColor;
 
-uniform vec4 color;
+uniform vec4 uColor;
 
 void main()
 {
-    outColor = color;
+    outColor = uColor;
 }

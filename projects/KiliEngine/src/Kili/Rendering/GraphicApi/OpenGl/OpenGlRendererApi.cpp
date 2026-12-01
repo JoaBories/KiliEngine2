@@ -12,6 +12,19 @@ void Kili::OpenGlRendererApi::setPolygonMode(const PolygonMode polygonMode, cons
     glPolygonMode(toGlFace(face), toGlPolygonMode(polygonMode));
 }
 
+void Kili::OpenGlRendererApi::setLineParam(const float width, const bool smooth)
+{
+    if (smooth) glEnable(GL_LINE_SMOOTH);
+    else glDisable(GL_LINE_SMOOTH);
+    
+    glLineWidth(width);
+}
+
+void Kili::OpenGlRendererApi::setPointParam(const float size, const bool smooth)
+{
+    glPointSize(size);
+}
+
 void Kili::OpenGlRendererApi::setCulling(const bool enabled, const FaceSelect face)
 {
     if (enabled) glEnable(GL_CULL_FACE);
@@ -27,6 +40,13 @@ void Kili::OpenGlRendererApi::draw(const std::shared_ptr<VertexArray>& vertexArr
 
 void Kili::OpenGlRendererApi::drawIndexed(const std::shared_ptr<VertexArray>& vertexArray)
 {
+    if (!vertexArray->getIndexBuffer())
+    {
+        LOG_WARNING("No index buffer for drawIndexed(). Falling back to draw()");
+        draw(vertexArray);
+        return;
+    }
+    
     glDrawElements(GL_TRIANGLES, vertexArray->getIndexBuffer()->count(), GL_UNSIGNED_INT, nullptr);
 }
 

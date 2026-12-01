@@ -36,6 +36,8 @@ namespace Kili
         void clear(const glm::vec4& clearColor) override;
         
         void setPolygonMode(PolygonMode polygonMode, FaceSelect face) override;
+        void setLineParam(float width, bool smooth) override;
+        void setPointParam(float size, bool smooth) override;
         void setCulling(bool enabled, FaceSelect face) override;
         
         void setVsync(const bool enabled) override { SDL_GL_SetSwapInterval(enabled); }
