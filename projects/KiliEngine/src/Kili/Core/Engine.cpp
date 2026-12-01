@@ -124,9 +124,6 @@ namespace Kili
         InputManager::onEvent(event);
         mWindow->onEvent(event);
         
-        //Future possible usages of events :
-        //mInputManager->onEvent(event);
-        
         if (mLoggingEvents)
         {
             if (event.hasCategories(mEventLogFilter)) return;
@@ -192,6 +189,10 @@ namespace Kili
         // initialize asset manager
         AssetManager::init();
         
+        // loading resources for renderer
+        Renderer::loadRendererResources();
+        
+        // init and config InputManager
         InputManager::init(config.isCapturingMouse());
         
         // Init and config time clock
@@ -237,6 +238,7 @@ namespace Kili
         LOG_LOADING("==========================================");
         
         SceneManager::close();
+        Renderer::unloadRendererResources();
         AssetManager::close();
         
         mWindow.reset();

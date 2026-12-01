@@ -10,6 +10,20 @@ namespace Kili
         OpenGl = 1,
     };
     
+    enum class PolygonMode : char
+    {
+        Point = 0,
+        Line = 1,
+        Face = 2,
+    };
+    
+    enum class FaceSelect : char
+    {
+        Front = 0,
+        Back = 1,
+        FrontAndBack = 2,
+    };
+    
     inline std::string toString(const GraphicApi e)
     {
         switch (e)
@@ -33,20 +47,26 @@ namespace Kili
         [[nodiscard]] static RendererApi* create();
         
         // Draw
-        virtual void draw(const std::shared_ptr<VertexArray>& vertexArray) = 0;
-        virtual void drawIndexed(const std::shared_ptr<VertexArray>& vertexArray) = 0;
+        inline virtual void draw(const std::shared_ptr<VertexArray>& vertexArray) = 0;
+        inline virtual void drawIndexed(const std::shared_ptr<VertexArray>& vertexArray) = 0;
         
         // Clear
-        virtual void clear(const glm::vec4& clearColor) = 0;
+        inline virtual void clear(const glm::vec4& clearColor) = 0;
+        
+        // Parameters
+        inline virtual void setPolygonMode(PolygonMode polygonMode, FaceSelect face) = 0;
+        inline virtual void setLineParam(float width, bool smooth) = 0;
+        inline virtual void setPointParam(float size, bool smooth) = 0;
+        inline virtual void setCulling(bool enabled, FaceSelect face) = 0;
         
         // Utils
-        virtual void setVsync(bool enabled) = 0;
-        [[nodiscard]] virtual bool isVsync() const = 0;
+        inline virtual void setVsync(bool enabled) = 0;
+        [[nodiscard]] inline virtual bool isVsync() const = 0;
         
-        virtual void setMsaa(int samples) const = 0;
+        inline virtual void setMsaa(int samples) const = 0;
         
-        virtual void resizeRenderBuffer(uint32_t width, uint32_t height) = 0;
+        inline virtual void resizeRenderBuffer(uint32_t width, uint32_t height) = 0;
 
-        [[nodiscard]] virtual int getWindowFlag() const = 0;
+        [[nodiscard]] inline virtual int getWindowFlag() const = 0;
     };
 }

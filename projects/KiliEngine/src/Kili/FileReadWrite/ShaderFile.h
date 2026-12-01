@@ -36,10 +36,8 @@ namespace Kili
         
     public:
         [[nodiscard]] static std::vector<ShaderFile> readGlsl(const std::string& path);
+        [[nodiscard]] static std::vector<ShaderFile> readGlslFiles(const std::vector<std::string>& paths);
         [[nodiscard]] static bool isSupportedExtension(const std::string& extension);
         [[nodiscard]] static ShaderType getShaderTypeFromExtension(const std::string& extension);
     };
-    
-    
-
 }

@@ -1,6 +1,9 @@
 #include "klpch.h"
 #include "Transform.h"
 
+#include "Utils.h"
+#include "FileReadWrite/ReadWriteUtils.h"
+
 namespace Kili
 {
     void Transform::rotate(const glm::quat& rotation)
@@ -19,8 +22,6 @@ namespace Kili
     {
         if (!mNeedUpdate) return;
         mNeedUpdate = false;
-        mTransformMatrix = glm::translate(glm::mat4(1.0f), mTransform.position());
-        mTransformMatrix *= glm::mat4_cast(mTransform.rotation());
-        mTransformMatrix = glm::scale(mTransformMatrix, mTransform.scale());
+        mTransformMatrix = Util::mvpFromTransform(mTransform.position(), mTransform.rotation(), mTransform.scale());
     }
 }

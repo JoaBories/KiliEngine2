@@ -14,7 +14,9 @@ namespace Kili
         std::shared_ptr<Shader> mShaderProgram;
         std::shared_ptr<Texture> mTexture;
         std::shared_ptr<Camera> mCamera;
+        
         std::vector<WorldTransform> mTransform;
+        std::vector<glm::vec4> mColors;
         
     protected:
         void onClose() override
@@ -29,13 +31,17 @@ namespace Kili
         
         void load() override
         {
-            mShaderProgram = AssetManager::getShader("resources/Test.shader");
+            mShaderProgram = AssetManager::getDefaultShader();
+            mTexture = AssetManager::getTexture("resources/kili.png");
+            mMesh = AssetManager::getMesh("resources/cube.obj");
             
             mTransform.reserve(10*10*10);
+            mColors.reserve(10*10*10);
             for (int x = 1; x < 11; ++x) {
                 for (int y = -5; y < 5; ++y) {
                     for (int z = -5; z < 5; ++z) {
                         mTransform.emplace_back(glm::vec3(x*4,y*4,z*4), glm::quat(glm::vec3(0.0f,0.0f,static_cast<float>(x+y+z))), glm::vec3(1.0f, 1.0f, 1.0f));
+                        mColors.emplace_back((float)(x-1) / 10.0f, (float)(y+5) / 10.0f, (float)(z+5) / 10.0f, 1.0f);
                     }
                 }
             }
@@ -43,9 +49,6 @@ namespace Kili
             mCamera.reset(new Camera(Transform(), 90.0f));
             CameraManager::addCamera(mCamera);
             CameraManager::setActiveCamera(mCamera);
-            
-            mTexture = AssetManager::getTexture("resources/kili.png");
-            mMesh = AssetManager::getMesh("resources/cube.obj");
         }
         
         void onUpdate() override
@@ -53,6 +56,7 @@ namespace Kili
             for (int i = 0; i < mTransform.size(); ++i)
             {
                 mTransform[i].rotate(glm::quat(glm::vec3(0.0f, glm::radians(30.0f * TimeClock::deltaTime()) ,0.0f)));
+                Renderer::drawDebugBox(mTransform[i].getTransformMatrix(), mColors[i]);
             }
             
             Transform& transform = mCamera->getTransform();
@@ -78,8 +82,8 @@ namespace Kili
                 float yaw = glm::atan(-forward.z, forward.x);
                 float pitch = glm::asin(glm::clamp(forward.y, -1.0f, 1.0f));
         
-                yaw -= glm::radians(mouseDelta.x * 0.1f);
-                pitch -= glm::radians(mouseDelta.y * 0.1f);
+                yaw -= glm::radians(mouseDelta.x * 0.3f);
+                pitch -= glm::radians(mouseDelta.y * 0.3f);
         
                 pitch = glm::clamp(pitch, glm::radians(-89.0f), glm::radians(89.0f));
 
