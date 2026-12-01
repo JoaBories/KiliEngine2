@@ -49,5 +49,6 @@ namespace Kili
         }
         
         static std::unique_ptr<Shader> create(const std::string& path);
+        static std::unique_ptr<Shader> create(const std::vector<std::string>& paths);
     };
 }

@@ -34,8 +34,11 @@ namespace Kili
         /** Compile shader and return the shader id, debug shader errors in warnings **/
         [[nodiscard]] unsigned int compileShader(ShaderType shaderType, const std::string& code) const;
         
+        [[nodiscard]] void compileProgram(const std::vector<ShaderFile>& shaderFiles);
+        
     public:
         OpenGlShader(std::string path);
+        OpenGlShader(const std::vector<std::string>& paths);
         ~OpenGlShader() override;
         
         [[nodiscard]] bool hasShaderType(ShaderType type) const override;

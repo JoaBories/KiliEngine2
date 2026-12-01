@@ -7,6 +7,19 @@ void Kili::OpenGlRendererApi::clear(const glm::vec4& clearColor)
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
+void Kili::OpenGlRendererApi::setPolygonMode(const PolygonMode polygonMode, const FaceSelect face)
+{    
+    glPolygonMode(toGlFace(face), toGlPolygonMode(polygonMode));
+}
+
+void Kili::OpenGlRendererApi::setCulling(const bool enabled, const FaceSelect face)
+{
+    if (enabled) glEnable(GL_CULL_FACE);
+    else glDisable(GL_CULL_FACE);
+
+    glCullFace(toGlFace(face));
+}
+
 void Kili::OpenGlRendererApi::draw(const std::shared_ptr<VertexArray>& vertexArray)
 {
     glDrawArrays(GL_TRIANGLES, 0, vertexArray->getVertexCount());

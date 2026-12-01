@@ -34,16 +34,15 @@ unsigned int Kili::OpenGlShader::compileShader(const ShaderType shaderType, cons
     
     return id;
 }
-Kili::OpenGlShader::OpenGlShader(std::string path) : mPath(std::move(path))
+
+void Kili::OpenGlShader::compileProgram(const std::vector<ShaderFile>& shaderFiles)
 {
     mId = glCreateProgram();
-
-    const std::vector<ShaderFile> files = ShaderFile::readGlsl(mPath);
     
     std::vector<uint32_t> shaders;
-    shaders.reserve(files.size());
+    shaders.reserve(shaderFiles.size());
     
-    for (const auto& file : files)
+    for (const auto& file : shaderFiles)
     {
         const uint32_t shaderId = compileShader(file.getType(), file.getCode());
         
@@ -87,6 +86,17 @@ Kili::OpenGlShader::OpenGlShader(std::string path) : mPath(std::move(path))
     }
     
     LOG_LOADING("Successfully loaded Shader " + mPath);
+}
+
+
+Kili::OpenGlShader::OpenGlShader(std::string path) : mPath(std::move(path))
+{
+    compileProgram(ShaderFile::readGlsl(mPath));
+}
+
+Kili::OpenGlShader::OpenGlShader(const std::vector<std::string>& paths) : mPath("runtime")
+{
+    compileProgram(ShaderFile::readGlslFiles(paths));
 }
 
 Kili::OpenGlShader::~OpenGlShader()

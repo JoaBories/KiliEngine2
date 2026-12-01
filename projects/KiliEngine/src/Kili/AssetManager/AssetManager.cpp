@@ -31,10 +31,10 @@ namespace Kili
 
     void AssetManager::init()
     {
-        mDefaultShader = Shader::create("resources/default/default.shader");
-        mDefaultTexture = Texture::create(TextureParameter(), "resources/default/default.png");
+        mDefaultShader = Shader::create("resources/Engine/Default/default.shader");
+        mDefaultTexture = Texture::create(TextureParameter(), "resources/Engine/Default/default.png");
         mDefaultMaterial = nullptr;
-        mDefaultMesh = Mesh::create("resources/default/cube.obj");
+        mDefaultMesh = Mesh::create("resources/Engine/Default/cube.obj");
     }
 
     void AssetManager::close()

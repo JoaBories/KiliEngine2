@@ -19,6 +19,10 @@ namespace Kili
         // Clear
         inline static void clear(const glm::vec4& clearColor) { mApi->clear(clearColor); }
         
+        // Parameters
+        inline static void setPolygonMode(const PolygonMode polygonMode, const FaceSelect face = FaceSelect::FrontAndBack) { mApi->setPolygonMode(polygonMode, face); }
+        inline static void setCulling(const bool enabled, const FaceSelect face = FaceSelect::Back) { mApi->setCulling(enabled, face); }
+        
         // Utils
         inline static void setVsync(const bool enabled) { mApi->setVsync(enabled); }
         [[nodiscard]] inline static bool isVsync() { return mApi->isVsync(); }

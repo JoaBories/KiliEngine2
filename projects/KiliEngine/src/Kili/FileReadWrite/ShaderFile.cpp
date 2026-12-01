@@ -57,6 +57,31 @@ std::vector<Kili::ShaderFile> Kili::ShaderFile::readGlsl(const std::string& path
     return shaders;
 }
 
+std::vector<Kili::ShaderFile> Kili::ShaderFile::readGlslFiles(const std::vector<std::string>& paths)
+{
+    std::vector<ShaderFile> shaders;
+    
+    for (const std::string& path : paths)
+    {
+        if (const size_t pos = path.find_last_of('.'); pos != std::string::npos)
+        {
+            const std::string extension = path.substr(pos, path.length());
+            if (!isSupportedExtension(extension))
+            {
+                LOG_WARNING("Unknown extension " + extension + " in shader file : " + path);
+                continue;
+            }
+            
+            const ShaderType type = getShaderTypeFromExtension(extension);
+            const std::string code = readCode(path);
+            
+            shaders.emplace_back(type, code);
+        }
+    }
+    
+    return shaders;
+}
+
 bool Kili::ShaderFile::isSupportedExtension(const std::string& extension)
 {
     return extension == ".vert" || extension == ".tesc" || extension == ".tese" || extension == ".geom" || extension == ".frag";

@@ -13,8 +13,6 @@ uniform mat4 uViewProjMatrix;
 
 void main()
 {
-    float speed = 0.5;
-
     gl_Position = uViewProjMatrix * uTransform * vec4(vPos, 1.0);
 
     normal = (uTransform * vec4(vNormal, 0.0)).xyz;
