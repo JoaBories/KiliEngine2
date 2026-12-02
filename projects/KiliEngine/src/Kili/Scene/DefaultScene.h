@@ -56,7 +56,10 @@ namespace Kili
             for (int i = 0; i < mTransform.size(); ++i)
             {
                 mTransform[i].rotate(glm::quat(glm::vec3(0.0f, glm::radians(30.0f * TimeClock::deltaTime()) ,0.0f)));
+                
+#ifdef KL_DEBUG
                 Renderer::drawDebugBox(mTransform[i].getTransformMatrix(), mColors[i]);
+#endif
             }
             
             Transform& transform = mCamera->getTransform();
