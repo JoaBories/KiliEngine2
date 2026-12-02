@@ -13,8 +13,10 @@ namespace Kili
         inline static GraphicApi getApi() { return RendererApi::getApi(); }
         
         // Draw
-        inline static void draw(const std::shared_ptr<VertexArray>& vertexArray) { mApi->draw(vertexArray); }
-        inline static void drawIndexed(const std::shared_ptr<VertexArray>& vertexArray) { mApi->drawIndexed(vertexArray); }
+        inline static void drawPoints(const VertexArray* vertexArray) { mApi->drawPoints(vertexArray); }
+        inline static void drawLines(const VertexArray* vertexArray) { mApi->drawLines(vertexArray); }
+        inline static void drawTriangles(const VertexArray* vertexArray) { mApi->drawTriangle(vertexArray); }
+        inline static void drawTrianglesIndexed(const VertexArray* vertexArray) { mApi->drawTriangleIndexed(vertexArray); }
         
         // Clear
         inline static void clear(const glm::vec4& clearColor) { mApi->clear(clearColor); }

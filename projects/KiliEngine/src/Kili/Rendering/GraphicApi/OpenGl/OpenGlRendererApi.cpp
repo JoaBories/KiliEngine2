@@ -33,17 +33,27 @@ void Kili::OpenGlRendererApi::setCulling(const bool enabled, const FaceSelect fa
     glCullFace(toGlFace(face));
 }
 
-void Kili::OpenGlRendererApi::draw(const std::shared_ptr<VertexArray>& vertexArray)
+void Kili::OpenGlRendererApi::drawPoints(const VertexArray* vertexArray)
+{
+    glDrawArrays(GL_POINTS, 0, vertexArray->getVertexCount());
+}
+
+void Kili::OpenGlRendererApi::drawLines(const VertexArray* vertexArray)
+{
+    glDrawArrays(GL_LINES, 0, vertexArray->getVertexCount());
+}
+
+void Kili::OpenGlRendererApi::drawTriangle(const VertexArray* vertexArray)
 {
     glDrawArrays(GL_TRIANGLES, 0, vertexArray->getVertexCount());
 }
 
-void Kili::OpenGlRendererApi::drawIndexed(const std::shared_ptr<VertexArray>& vertexArray)
+void Kili::OpenGlRendererApi::drawTriangleIndexed(const VertexArray* vertexArray)
 {
     if (!vertexArray->getIndexBuffer())
     {
         LOG_WARNING("No index buffer for drawIndexed(). Falling back to draw()");
-        draw(vertexArray);
+        drawTriangle(vertexArray);
         return;
     }
     

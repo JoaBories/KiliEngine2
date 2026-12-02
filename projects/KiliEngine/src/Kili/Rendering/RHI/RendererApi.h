@@ -47,8 +47,10 @@ namespace Kili
         [[nodiscard]] static RendererApi* create();
         
         // Draw
-        inline virtual void draw(const std::shared_ptr<VertexArray>& vertexArray) = 0;
-        inline virtual void drawIndexed(const std::shared_ptr<VertexArray>& vertexArray) = 0;
+        inline virtual void drawPoints(const VertexArray* vertexArray) = 0;
+        inline virtual void drawLines(const VertexArray* vertexArray) = 0;
+        inline virtual void drawTriangle(const VertexArray* vertexArray) = 0;
+        inline virtual void drawTriangleIndexed(const VertexArray* vertexArray) = 0;
         
         // Clear
         inline virtual void clear(const glm::vec4& clearColor) = 0;

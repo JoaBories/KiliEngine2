@@ -36,11 +36,11 @@ namespace Kili
     class OpenGlVertexArray : public VertexArray
     {
     private:
-        uint32_t mId;
-        uint32_t mVertexCount;
+        uint32_t mId = 0;
+        uint32_t mVertexCount = 0;
         
-        std::vector<std::shared_ptr<VertexBuffer>> mVertexBuffers;
-        std::shared_ptr<IndexBuffer> mIndexBuffer;
+        std::vector<VertexBuffer*> mVertexBuffers;
+        IndexBuffer* mIndexBuffer = nullptr;
         
     public:
         OpenGlVertexArray();
@@ -48,13 +48,13 @@ namespace Kili
         
         void use() const override;
         
-        void addVertexBuffer(const std::shared_ptr<VertexBuffer>& vertexBuffer) override;
-        void setIndexBuffer(const std::shared_ptr<IndexBuffer>& indexBuffer) override;
+        void addVertexBuffer(VertexBuffer* vertexBuffer) override;
+        void setIndexBuffer(IndexBuffer* indexBuffer) override;
 
         void setVertexCount(const uint32_t count) override { mVertexCount = count; }
         [[nodiscard]] uint32_t getVertexCount() const override { return mVertexCount; }
 
-        [[nodiscard]] const std::vector<std::shared_ptr<VertexBuffer>>& getVertexBuffers() const override { return mVertexBuffers; }
-        [[nodiscard]] const std::shared_ptr<IndexBuffer>& getIndexBuffer() const override { return mIndexBuffer; }
+        [[nodiscard]] const std::vector<VertexBuffer*>& getVertexBuffers() const override { return mVertexBuffers; }
+        [[nodiscard]] IndexBuffer* getIndexBuffer() const override { return mIndexBuffer; }
     };
 }

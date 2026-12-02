@@ -84,7 +84,7 @@ namespace Kili
     
     
         mVertexArray = VertexArray::create();
-        const std::shared_ptr vertexBuffer(VertexBuffer::create(vertices.data(), static_cast<uint32_t>(vertices.size() * sizeof(float))));
+        VertexBuffer* vertexBuffer = VertexBuffer::create(vertices.data(), static_cast<uint32_t>(vertices.size() * sizeof(float)));
         
         const BufferLayout layout = {
             { "position", ShaderDataType::Float3 },
@@ -97,5 +97,10 @@ namespace Kili
         mVertexArray->setVertexCount(indexCount);
     
         LOG_LOADING("Successfully loaded Mesh " + mPath);
+    }
+
+    Mesh::~Mesh()
+    {
+        if (mVertexArray) delete mVertexArray;
     }
 }

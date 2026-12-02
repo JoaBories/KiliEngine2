@@ -35,7 +35,7 @@ namespace Kili
         static void beginScene(const std::shared_ptr<Camera>& camera);
         static void endScene();
         
-        static void submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const WorldTransform& transform);
+        static void submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<Mesh>& mesh, const WorldTransform& transform);
         
 #ifdef KL_DEBUG
 

@@ -17,7 +17,7 @@ namespace Kili
         virtual void setLayout(const BufferLayout& layout) = 0;
         [[nodiscard]] virtual const BufferLayout& getLayout() const = 0;
         
-        static std::unique_ptr<VertexBuffer> create(const float* vertices, uint32_t size);
+        static VertexBuffer* create(const float* vertices, uint32_t size);
     };
     
     /**
@@ -32,7 +32,7 @@ namespace Kili
         virtual void use() const = 0;
         [[nodiscard]] virtual uint32_t count() const = 0;
         
-        static std::unique_ptr<IndexBuffer> create(const uint32_t* indices, uint32_t count);
+        static IndexBuffer* create(const uint32_t* indices, uint32_t count);
     };
     
     /** 
@@ -48,18 +48,18 @@ namespace Kili
         
         virtual void use() const = 0;
         
-        virtual void addVertexBuffer(const std::shared_ptr<VertexBuffer>& vertexBuffer) = 0;
-        virtual void setIndexBuffer(const std::shared_ptr<IndexBuffer>& indexBuffer) = 0;
+        virtual void addVertexBuffer(VertexBuffer* vertexBuffer) = 0;
+        virtual void setIndexBuffer(IndexBuffer* indexBuffer) = 0;
 
         /** Used for draw mesh without index buffers **/
         virtual void setVertexCount(uint32_t count) = 0;
         /** Used for draw mesh without index buffers **/
         [[nodiscard]] virtual uint32_t getVertexCount() const = 0;
 
-        [[nodiscard]] virtual const std::vector<std::shared_ptr<VertexBuffer>>& getVertexBuffers() const = 0;
-        [[nodiscard]] virtual const std::shared_ptr<IndexBuffer>& getIndexBuffer() const = 0;
+        [[nodiscard]] virtual const std::vector<VertexBuffer*>& getVertexBuffers() const = 0;
+        [[nodiscard]] virtual IndexBuffer* getIndexBuffer() const = 0;
         
-        static std::unique_ptr<VertexArray> create();
+        static VertexArray* create();
     
     };
 }

@@ -97,7 +97,7 @@ namespace Kili
             mTexture->use();
             for (int i = 0; i < mTransform.size(); ++i)
             {
-                Renderer::submit(mShaderProgram, mMesh->getVertexArray(), mTransform[i]);
+                Renderer::submit(mShaderProgram, mMesh, mTransform[i]);
             }
         }
 

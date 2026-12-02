@@ -58,6 +58,9 @@ Kili::OpenGlVertexArray::OpenGlVertexArray() : mVertexCount(0)
 Kili::OpenGlVertexArray::~OpenGlVertexArray()
 {
     glDeleteVertexArrays(1, &mId);
+
+    for (const VertexBuffer* vertexBuffer : mVertexBuffers) if (vertexBuffer) delete vertexBuffer;
+    if (mIndexBuffer) delete mIndexBuffer;
 }
 
 void Kili::OpenGlVertexArray::use() const
@@ -65,7 +68,7 @@ void Kili::OpenGlVertexArray::use() const
     glBindVertexArray(mId);
 }
 
-void Kili::OpenGlVertexArray::addVertexBuffer(const std::shared_ptr<VertexBuffer>& vertexBuffer)
+void Kili::OpenGlVertexArray::addVertexBuffer(VertexBuffer* vertexBuffer)
 {
     if (vertexBuffer->getLayout().getElements().empty()) LOG_WARNING("Vertex buffer has no layout");
     
@@ -87,7 +90,7 @@ void Kili::OpenGlVertexArray::addVertexBuffer(const std::shared_ptr<VertexBuffer
     mVertexBuffers.push_back(vertexBuffer);
 }
 
-void Kili::OpenGlVertexArray::setIndexBuffer(const std::shared_ptr<IndexBuffer>& indexBuffer)
+void Kili::OpenGlVertexArray::setIndexBuffer(IndexBuffer* indexBuffer)
 {
     glBindVertexArray(mId);
     indexBuffer->use();

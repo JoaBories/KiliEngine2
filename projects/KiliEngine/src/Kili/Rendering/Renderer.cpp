@@ -79,16 +79,16 @@ namespace Kili
 #endif
     }
 
-    void Renderer::submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const WorldTransform& transform)
+    void Renderer::submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<Mesh>& mesh, const WorldTransform& transform)
     {
         shader->use();
         shader->setMat4("uViewProjMatrix", mViewProjMatrix);
         shader->setMat4("uTransform", transform.getTransformMatrix());
         shader->setFloat("uTime", static_cast<float>(TimeClock::time()));
     
-        vertexArray->use();
-        if (vertexArray->getIndexBuffer()) RenderCommand::drawIndexed(vertexArray);
-        else if (vertexArray->getVertexCount()) RenderCommand::draw(vertexArray);
+        mesh->getVertexArray()->use();
+        if (mesh->getVertexArray()->getIndexBuffer()) RenderCommand::drawTrianglesIndexed(mesh->getVertexArray());
+        else if (mesh->getVertexArray()->getVertexCount()) RenderCommand::drawTriangles(mesh->getVertexArray());
     }
 
 #ifdef KL_DEBUG
@@ -115,7 +115,7 @@ namespace Kili
         {
             mColliderShader->setMat4("uTransform", mDebugBoxes[i].matrix);
             mColliderShader->setVec4("uColor", mDebugBoxes[i].color);
-            RenderCommand::draw(mDebugBoxMesh->getVertexArray());
+            RenderCommand::drawTriangles(mDebugBoxMesh->getVertexArray());
         }
         
         mCurrentDebugBoxSlot = 0;
