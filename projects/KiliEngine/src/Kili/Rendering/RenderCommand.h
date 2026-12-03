@@ -15,6 +15,7 @@ namespace Kili
         // Draw
         inline static void drawPoints(const VertexArray* vertexArray) { mApi->drawPoints(vertexArray); }
         inline static void drawLines(const VertexArray* vertexArray) { mApi->drawLines(vertexArray); }
+        inline static void drawLinesIndexed(const VertexArray* vertexArray) { mApi->drawLinesIndexed(vertexArray); }
         inline static void drawTriangles(const VertexArray* vertexArray) { mApi->drawTriangle(vertexArray); }
         inline static void drawTrianglesIndexed(const VertexArray* vertexArray) { mApi->drawTriangleIndexed(vertexArray); }
         

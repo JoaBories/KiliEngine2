@@ -15,7 +15,7 @@ namespace Kili
         std::shared_ptr<Texture> mTexture;
         std::shared_ptr<Camera> mCamera;
         
-        std::vector<WorldTransform> mTransform;
+        std::vector<WorldTransform> mTransforms;
         std::vector<glm::vec4> mColors;
         
     protected:
@@ -35,12 +35,12 @@ namespace Kili
             mTexture = AssetManager::getTexture("resources/kili.png");
             mMesh = AssetManager::getMesh("resources/cube.obj");
             
-            mTransform.reserve(10*10*10);
+            mTransforms.reserve(10*10*10);
             mColors.reserve(10*10*10);
             for (int x = 1; x < 11; ++x) {
                 for (int y = -5; y < 5; ++y) {
                     for (int z = -5; z < 5; ++z) {
-                        mTransform.emplace_back(glm::vec3(x*4,y*4,z*4), glm::quat(glm::vec3(0.0f,0.0f,static_cast<float>(x+y+z))), glm::vec3(1.0f, 1.0f, 1.0f));
+                        mTransforms.emplace_back(glm::vec3(x*2,y*2,z*2), glm::quat(glm::vec3(0.0f,0.0f,static_cast<float>(x+y+z))), glm::vec3(1.0f, 1.0f, 1.0f));
                         mColors.emplace_back((float)(x-1) / 10.0f, (float)(y+5) / 10.0f, (float)(z+5) / 10.0f, 1.0f);
                     }
                 }
@@ -53,12 +53,12 @@ namespace Kili
         
         void onUpdate() override
         {
-            for (int i = 0; i < mTransform.size(); ++i)
+            for (int i = 0; i < mTransforms.size(); ++i)
             {
-                mTransform[i].rotate(glm::quat(glm::vec3(0.0f, glm::radians(30.0f * TimeClock::deltaTime()) ,0.0f)));
+                mTransforms[i].rotate(glm::quat(glm::vec3(0.0f, glm::radians(30.0f * TimeClock::deltaTime()) ,0.0f)));
                 
 #ifdef KL_DEBUG
-                Renderer::drawDebugBox(mTransform[i].getTransformMatrix(), mColors[i]);
+                Renderer::drawDebugBox(mTransforms[i].getTransformMatrix(), mColors[i]);
 #endif
             }
             
@@ -98,9 +98,9 @@ namespace Kili
         void onRender() override
         {
             mTexture->use();
-            for (int i = 0; i < mTransform.size(); ++i)
+            for (int i = 0; i < mTransforms.size(); ++i)
             {
-                Renderer::submit(mShaderProgram, mMesh, mTransform[i]);
+                Renderer::submit(mShaderProgram, mMesh, mTransforms[i]);
             }
         }
 

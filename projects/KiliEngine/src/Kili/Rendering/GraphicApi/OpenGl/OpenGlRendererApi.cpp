@@ -43,6 +43,11 @@ void Kili::OpenGlRendererApi::drawLines(const VertexArray* vertexArray)
     glDrawArrays(GL_LINES, 0, vertexArray->getVertexCount());
 }
 
+void Kili::OpenGlRendererApi::drawLinesIndexed(const VertexArray* vertexArray)
+{
+    glDrawElements(GL_LINES, vertexArray->getIndexBuffer()->count(), GL_UNSIGNED_INT, nullptr);
+}
+
 void Kili::OpenGlRendererApi::drawTriangle(const VertexArray* vertexArray)
 {
     glDrawArrays(GL_TRIANGLES, 0, vertexArray->getVertexCount());

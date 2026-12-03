@@ -11,21 +11,23 @@
 namespace
 {
     std::vector<std::string> gColliderShaderPaths = {"resources/Engine/EngineCollider.vert", "resources/Engine/EngineCollider.frag"};
-    std::string gBoxColliderMeshPath = {"resources/Engine/EngineCube.obj"};
+    std::string gBoxColliderMeshPath = "resources/Engine/EngineCube.obj";
     
-#define CUBE_V1  0.5f,  0.5f,  0.5f
-#define CUBE_V2  0.5f, -0.5f,  0.5f
-#define CUBE_V3 -0.5f,  0.5f,  0.5f
-#define CUBE_V4 -0.5f, -0.5f,  0.5f
-#define CUBE_V5  0.5f,  0.5f, -0.5f
-#define CUBE_V6  0.5f, -0.5f, -0.5f
-#define CUBE_V7 -0.5f,  0.5f, -0.5f
-#define CUBE_V8 -0.5f, -0.5f, -0.5f
+    float gCubeVerticesLine[72] = {
+         0.5f,  0.5f,  0.5f,
+         0.5f, -0.5f,  0.5f,
+        -0.5f,  0.5f,  0.5f,
+        -0.5f, -0.5f,  0.5f,
+         0.5f,  0.5f, -0.5f,
+         0.5f, -0.5f, -0.5f,
+        -0.5f,  0.5f, -0.5f,
+        -0.5f, -0.5f, -0.5f
+    };
     
-    float cubeVerticesLine[72] = {
-        CUBE_V1, CUBE_V2, CUBE_V2, CUBE_V4, CUBE_V4, CUBE_V3, CUBE_V3, CUBE_V1,
-        CUBE_V5, CUBE_V6, CUBE_V6, CUBE_V8, CUBE_V8, CUBE_V7, CUBE_V7, CUBE_V5,
-        CUBE_V1, CUBE_V5, CUBE_V2, CUBE_V6, CUBE_V3, CUBE_V7, CUBE_V4, CUBE_V8
+    uint32_t gCubeIndicesLine[] = {
+        0,1, 1,3, 3,2, 2,0,
+        4,5, 5,7, 7,6, 6,4,
+        0,4, 1,5, 2,6, 3,7 
     };
 }
 
@@ -55,14 +57,12 @@ namespace Kili
 #ifdef KL_DEBUG
         mColliderShader = Shader::create(gColliderShaderPaths);
         
-        mDebugBoxMesh = VertexArray::create();
-        VertexBuffer* vertexBuffer = VertexBuffer::create(cubeVerticesLine, 72 * sizeof(float));
-        
+        mDebugBoxVao = VertexArray::create();
+        VertexBuffer* vertexBuffer = VertexBuffer::create(gCubeVerticesLine, 8*3 * sizeof(float));
         const BufferLayout layout = { { "position", ShaderDataType::Float3 } };
         vertexBuffer->setLayout(layout);
-    
-        mDebugBoxMesh->addVertexBuffer(vertexBuffer);
-        mDebugBoxMesh->setVertexCount(24);
+        mDebugBoxVao->addVertexBuffer(vertexBuffer);
+        mDebugBoxVao->setIndexBuffer(IndexBuffer::create(gCubeIndicesLine, 12*2));
 #endif
     }
     
@@ -70,7 +70,8 @@ namespace Kili
     {
         
 #ifdef KL_DEBUG
-        delete mDebugBoxMesh;
+        delete mDebugBoxVao;
+        mColliderShader.reset();
 #endif
     }
 
@@ -116,7 +117,7 @@ namespace Kili
 #ifdef KL_DEBUG
     
     std::unique_ptr<Shader> Renderer::mColliderShader = nullptr;
-    VertexArray* Renderer::mDebugBoxMesh = nullptr;
+    VertexArray* Renderer::mDebugBoxVao = nullptr;
     
     std::array<glm::mat4, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxesMatrix{};
     std::array<glm::vec4, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxesColor{};
@@ -135,11 +136,13 @@ namespace Kili
         mColliderShader->use();
         mColliderShader->setMat4("uViewProjMatrix", mViewProjMatrix);
         
+        mDebugBoxVao->use();
+        
         for (uint32_t i = 0; i < mCurrentDebugBoxSlot; i++)
         {
             mColliderShader->setMat4("uTransform", mDebugBoxesMatrix[i]);
             mColliderShader->setVec4("uColor", mDebugBoxesColor[i]);
-            RenderCommand::drawLines(mDebugBoxMesh);
+            RenderCommand::drawLinesIndexed(mDebugBoxVao);
         }
         
         mCurrentDebugBoxSlot = 0;

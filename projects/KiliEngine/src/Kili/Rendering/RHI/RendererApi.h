@@ -49,6 +49,7 @@ namespace Kili
         // Draw
         inline virtual void drawPoints(const VertexArray* vertexArray) = 0;
         inline virtual void drawLines(const VertexArray* vertexArray) = 0;
+        inline virtual void drawLinesIndexed(const VertexArray* vertexArray) = 0;
         inline virtual void drawTriangle(const VertexArray* vertexArray) = 0;
         inline virtual void drawTriangleIndexed(const VertexArray* vertexArray) = 0;
         

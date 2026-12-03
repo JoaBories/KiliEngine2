@@ -32,6 +32,7 @@ namespace Kili
     public:
         void drawPoints(const VertexArray* vertexArray) override;
         void drawLines(const VertexArray* vertexArray) override;
+        void drawLinesIndexed(const VertexArray* vertexArray) override;
         void drawTriangle(const VertexArray* vertexArray) override;
         void drawTriangleIndexed(const VertexArray* vertexArray) override;
         
