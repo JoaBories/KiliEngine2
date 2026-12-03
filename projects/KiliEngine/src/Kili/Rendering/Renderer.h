@@ -41,7 +41,7 @@ namespace Kili
 
     private:        
         static std::unique_ptr<Shader> mColliderShader;
-        static std::shared_ptr<Mesh> mDebugBoxMesh;
+        static VertexArray* mDebugBoxMesh;
         
         static std::array<glm::mat4, MAX_DEBUG_PRIMITIVES> mDebugBoxesMatrix;
         static std::array<glm::vec4, MAX_DEBUG_PRIMITIVES> mDebugBoxesColor;

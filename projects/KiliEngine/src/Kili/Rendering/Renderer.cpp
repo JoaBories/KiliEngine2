@@ -12,6 +12,21 @@ namespace
 {
     std::vector<std::string> gColliderShaderPaths = {"resources/Engine/EngineCollider.vert", "resources/Engine/EngineCollider.frag"};
     std::string gBoxColliderMeshPath = {"resources/Engine/EngineCube.obj"};
+    
+#define CUBE_V1  0.5f,  0.5f,  0.5f
+#define CUBE_V2  0.5f, -0.5f,  0.5f
+#define CUBE_V3 -0.5f,  0.5f,  0.5f
+#define CUBE_V4 -0.5f, -0.5f,  0.5f
+#define CUBE_V5  0.5f,  0.5f, -0.5f
+#define CUBE_V6  0.5f, -0.5f, -0.5f
+#define CUBE_V7 -0.5f,  0.5f, -0.5f
+#define CUBE_V8 -0.5f, -0.5f, -0.5f
+    
+    float cubeVerticesLine[72] = {
+        CUBE_V1, CUBE_V2, CUBE_V2, CUBE_V4, CUBE_V4, CUBE_V3, CUBE_V3, CUBE_V1,
+        CUBE_V5, CUBE_V6, CUBE_V6, CUBE_V8, CUBE_V8, CUBE_V7, CUBE_V7, CUBE_V5,
+        CUBE_V1, CUBE_V5, CUBE_V2, CUBE_V6, CUBE_V3, CUBE_V7, CUBE_V4, CUBE_V8
+    };
 }
 
 namespace Kili
@@ -39,7 +54,15 @@ namespace Kili
         
 #ifdef KL_DEBUG
         mColliderShader = Shader::create(gColliderShaderPaths);
-        mDebugBoxMesh = AssetManager::getMesh(gBoxColliderMeshPath);
+        
+        mDebugBoxMesh = VertexArray::create();
+        VertexBuffer* vertexBuffer = VertexBuffer::create(cubeVerticesLine, 72 * sizeof(float));
+        
+        const BufferLayout layout = { { "position", ShaderDataType::Float3 } };
+        vertexBuffer->setLayout(layout);
+    
+        mDebugBoxMesh->addVertexBuffer(vertexBuffer);
+        mDebugBoxMesh->setVertexCount(24);
 #endif
     }
     
@@ -47,7 +70,7 @@ namespace Kili
     {
         
 #ifdef KL_DEBUG
-        mDebugBoxMesh.reset();
+        delete mDebugBoxMesh;
 #endif
     }
 
@@ -93,7 +116,7 @@ namespace Kili
 #ifdef KL_DEBUG
     
     std::unique_ptr<Shader> Renderer::mColliderShader = nullptr;
-    std::shared_ptr<Mesh> Renderer::mDebugBoxMesh = nullptr;
+    VertexArray* Renderer::mDebugBoxMesh = nullptr;
     
     std::array<glm::mat4, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxesMatrix{};
     std::array<glm::vec4, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxesColor{};
@@ -116,7 +139,7 @@ namespace Kili
         {
             mColliderShader->setMat4("uTransform", mDebugBoxesMatrix[i]);
             mColliderShader->setVec4("uColor", mDebugBoxesColor[i]);
-            RenderCommand::drawTriangles(mDebugBoxMesh->getVertexArray());
+            RenderCommand::drawLines(mDebugBoxMesh);
         }
         
         mCurrentDebugBoxSlot = 0;
