@@ -47,7 +47,6 @@ namespace Kili
     {
         
 #ifdef KL_DEBUG
-        mColliderShader.release();
         mDebugBoxMesh.reset();
 #endif
     }
@@ -96,7 +95,9 @@ namespace Kili
     std::unique_ptr<Shader> Renderer::mColliderShader = nullptr;
     std::shared_ptr<Mesh> Renderer::mDebugBoxMesh = nullptr;
     
-    std::array<Renderer::DebugBox, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxes{};
+    std::array<glm::mat4, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxesMatrix{};
+    std::array<glm::vec4, MAX_DEBUG_PRIMITIVES> Renderer::mDebugBoxesColor{};
+    
     uint32_t Renderer::mCurrentDebugBoxSlot = 0;
 
     void Renderer::flushDebugBoxes()
@@ -113,8 +114,8 @@ namespace Kili
         
         for (uint32_t i = 0; i < mCurrentDebugBoxSlot; i++)
         {
-            mColliderShader->setMat4("uTransform", mDebugBoxes[i].matrix);
-            mColliderShader->setVec4("uColor", mDebugBoxes[i].color);
+            mColliderShader->setMat4("uTransform", mDebugBoxesMatrix[i]);
+            mColliderShader->setVec4("uColor", mDebugBoxesColor[i]);
             RenderCommand::drawTriangles(mDebugBoxMesh->getVertexArray());
         }
         
@@ -131,7 +132,8 @@ namespace Kili
         }
 
         const glm::mat4 matrix = Util::mvpFromTransform(position, rotation, scale);
-        mDebugBoxes[mCurrentDebugBoxSlot] = DebugBox(matrix, color);
+        mDebugBoxesMatrix[mCurrentDebugBoxSlot] = matrix;
+        mDebugBoxesColor[mCurrentDebugBoxSlot] = color;
         mCurrentDebugBoxSlot++;
         return true;
     }
@@ -144,7 +146,8 @@ namespace Kili
             return false;
         }
         
-        mDebugBoxes[mCurrentDebugBoxSlot] = DebugBox(matrix, color);
+        mDebugBoxesMatrix[mCurrentDebugBoxSlot] = matrix;
+        mDebugBoxesColor[mCurrentDebugBoxSlot] = color;
         mCurrentDebugBoxSlot++;
         return true;
     }

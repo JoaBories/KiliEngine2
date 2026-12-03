@@ -39,17 +39,12 @@ namespace Kili
         
 #ifdef KL_DEBUG
 
-    private:
-        struct DebugBox
-        {
-            glm::mat4 matrix;
-            glm::vec4 color;
-        };
-        
+    private:        
         static std::unique_ptr<Shader> mColliderShader;
         static std::shared_ptr<Mesh> mDebugBoxMesh;
         
-        static std::array<DebugBox, MAX_DEBUG_PRIMITIVES> mDebugBoxes;
+        static std::array<glm::mat4, MAX_DEBUG_PRIMITIVES> mDebugBoxesMatrix;
+        static std::array<glm::vec4, MAX_DEBUG_PRIMITIVES> mDebugBoxesColor;
         static uint32_t mCurrentDebugBoxSlot;
         
         static void flushDebugBoxes();
