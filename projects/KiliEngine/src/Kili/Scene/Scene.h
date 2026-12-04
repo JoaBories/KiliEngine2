@@ -17,9 +17,6 @@ namespace Kili
         friend class SceneManager;
     
     protected:
-        std::vector<GameSystem*> mSystems;
-        std::vector<GameActor*> mActors;
-    
         void init();
         void update();
         void render();
